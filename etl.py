@@ -1,18 +1,13 @@
 import pandas as pd
-import psycopg2
+
+from db import connect
 
 # Load data from CSV files
 users_a_df = pd.read_csv('data/users_a.csv')
 users_b_df = pd.read_csv('data/users_b.csv')
 
-# Connect to PostgreSQL database
-conn = psycopg2.connect(
-    dbname="abtestdb",
-    user="postgres",
-    password="postgres",
-    host="localhost",
-    port="5432"
-)
+# Connect to PostgreSQL database (settings from PG* environment variables)
+conn = connect()
 cur = conn.cursor()
 
 # Load data into SQL tables
